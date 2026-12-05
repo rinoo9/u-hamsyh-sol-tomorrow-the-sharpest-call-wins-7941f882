@@ -1,10 +1,12 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 
-// Live SOL price when the call was written (Dec 5 2026 ~03:10 WIB, CoinGecko):
-// $61.49, -7.48% in 24h, after closes of $70.55 (Dec 2) and $68.76 (Dec 3).
-// Three straight down days broke the $62 support, so the call targets the
-// next support at $58; a close back above $66 (the Dec 4 open area) kills it.
-const ENTRY = "SOL lands at $58 tomorrow: three straight down days have broken $62 support with sellers still in control and no bounce yet, so momentum carries it to the next support at $58. Wrong if SOL closes back above $66.";
+// Live SOL price when the call was written (Dec 5 2026 ~16:40 WIB, CoinGecko/CoinGlass):
+// $57.50, -14% in 24h. Dec 4 crashed from $68.77 open to a $52 intraday low,
+// closing $57.61 (-16% day) on ~$9.9B volume; Dec 3 closed $68.76, Dec 2 $70.55.
+// V1's $58 target is already broken, so the call re-anchors to the $52 low:
+// the bounce to $57.50 is limp, no buyers stepping in, momentum retests $52.
+// A close back above $62 (broken support turned resistance) kills it.
+const ENTRY = "SOL lands at $52 tomorrow: yesterday's crash already broke $58, printing a $52 low on -14% volume-driven selling, and today's limp bounce to $57.50 shows no buyers stepping in — momentum retests the $52 low. Wrong if SOL closes back above $62.";
 
 // The gate requires 1-300 UTF-8 characters of non-blank text.
 if (ENTRY.length < 1 || ENTRY.length > 300 || ENTRY.trim().length === 0) {
